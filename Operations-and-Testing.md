@@ -1,17 +1,20 @@
 # Operations and Testing
 
-## Quick local demo
+## Try it locally
 
-From the repository root:
+From the repository root, with Ollama installed:
 
 ```bash
 go build -o bin/agentd ./cmd/agentd
-./bin/agentd demo
-./bin/agentd show <assignment-id>
-./bin/agentd serve -demo-tools -tool-delay 5s
+./bin/agentd create docs/examples/first-job.json
+ollama pull qwen2.5:7b
+./bin/agentd -model ollama/qwen2.5:7b serve -listen 127.0.0.1:7777
+./bin/agentd status
 ```
 
-The demo creates an airline-refund assignment. The README documents killing the process during a delayed mock send and restarting it to demonstrate action reconciliation; **this is a local demo, not proof of all real-Gmail outcomes**.
+`first-job.json` reads the Go blog once a day and summarizes the newest post. Crash recovery and
+reconciliation are exercised by the test suite (`internal/runtime`, `internal/e2e`), not by a
+manual demo.
 
 Portfolio responsibility configuration:
 

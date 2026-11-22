@@ -16,7 +16,7 @@ Baseet is designed to stay available on a Mac mini, react to events, plan work w
 5. **[Security and Policies](Security-and-Policies)** — tool permissions, approvals, and isolation boundaries.
 6. **[Skills and Delegation](Skills-and-Delegation)** — how work is divided into helper tasks.
 7. **[Models and Integrations](Models-and-Integrations)** — model adapters, Gmail, and the HTTP API.
-8. **[Operations and Testing](Operations-and-Testing)** — local demos, macOS service, and verification.
+8. **[Operations and Testing](Operations-and-Testing)** — trying it locally, macOS service, and verification.
 9. **[Known Limits and Roadmap](Known-Limits-and-Roadmap)** — what exists and what remains.
 
 ## Mental model
