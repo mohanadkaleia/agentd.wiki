@@ -1,39 +1,31 @@
 # Known Limits and Roadmap
 
-This page explicitly separates **confirmed documented limitations** from **proposed engineering work**.
+Updated 2026-11-21. The authoritative list is the "Known limits" section of [ARCHITECTURE.md](https://github.com/mohanadkaleia/agentd/blob/main/ARCHITECTURE.md).
 
-## Documented limits in the repository
+## Shipped since the first version of this page
 
-1. **Gmail reconciliation:** after an ambiguous send, Sent/Drafts search can lag long enough that a duplicate remains possible.
-2. **Notification delivery:** durable notification outbox exists, but no sender drains it to phone/email yet.
-3. **Market/news adapters:** portfolio example is configured, but the live event sources are not built.
-4. **Automatic project completion:** completion criteria exist in the domain model but do not yet automatically transition a project to completed.
-5. **Mac account boundary:** installation currently runs in a user LaunchAgent; stronger non-admin isolation is the intended design.
-6. **Concurrent budget reservations:** in-flight model calls can overshoot periodic limits by one call per worker.
-7. **Emergency stop:** in-flight model requests can finish, though their resulting new tool calls cannot dispatch.
+| Was listed as missing | Now |
+|---|---|
+| Gmail duplicate after an ambiguous send | A send Gmail cannot confirm is never retried; the task blocks until Gmail shows it or you resolve it. |
+| Notification delivery | Notifications reach your phone through ntfy, with retries (`agentd ntfy setup`). |
+| Automatic project completion | A project completes only on recorded evidence: a matching event, or `agentd confirm`. |
+| Mac account boundary | `deploy/provision-user.sh` runs agentd as its own non-admin account (opt-in). |
+| Concurrent budget overshoot | Workers reserve the worst-case cost first; overshoot is at most one call. |
+| Responsibility watchdog | Missed obligations get one catch-up task and escalate after three misses. |
+| Command center | A web app served by agentd, for desktop and phone. |
+| CI | vet, gofmt, build, tests and the race detector on every push. |
+| Dynamic model routing | Per-run model pinning, fallbacks before the first reply, local-only assignments. |
+| Holdings tool | `portfolio_positions` over an owner-kept snapshot. |
+| New tools need Go code | MCP servers: see [MCP Integrations](MCP-Integrations). |
 
-These are documented in [ARCHITECTURE.md](https://github.com/mohanadkaleia/agentd/blob/main/ARCHITECTURE.md).
+## Limits that remain
 
-## Proposed engineering roadmap
-
-| Priority | Work | Result |
-|---|---|---|
-| P0 | Tri-state Gmail reconciliation | Unknown outcome never automatically re-sends |
-| P0 | Explicit end-to-end outcome evaluation | Task evidence and project goal evidence distinguished |
-| P1 | Reliable notification delivery | Important events actually reach the user |
-| P1 | Dedicated non-admin service account | Better credential/filesystem isolation |
-| P1 | Gmail least-privilege read scoping | Sensitive mailbox content constrained per assignment |
-| P1 | Lease/recovery fault injection + CI | Concurrency guarantees tested continuously |
-| P1 | Responsibility watchdog | Detect missed obligations and escalate |
-| P1 | Web/mobile command center | Projects, approvals, audit, reports from the phone |
-| P2 | Market/news source and holdings tools | First real Portfolio Intelligence responsibility |
-| P2 | Dynamic model routing | Pick inference backend per task and constraints |
-| P2 | Accurate concurrent budget reservation | No overshoot under worker concurrency |
-
-This backlog is also supplied in the companion `issues.json` file, with detailed acceptance criteria and a GitHub publishing script.
+1. **Writes with an unknown outcome need a person** unless the tool can prove what happened (Gmail, or an MCP tool with `reconcile`) or is declared idempotent.
+2. **Keychain scope:** under the default install, anything running as you can read agentd's secrets. The separate-account install removes that.
+3. **MCP read scope is by argument, not content**, and MCP config changes need a restart.
+4. **Emergency stop:** a model call already in flight finishes, but none of its tool calls run.
+5. **Market and news feeds** are not built: they need a licensed data provider (issue #11). An MCP server with a `poll` can serve as one.
 
 ## Desired outcome
 
-Baseet should be measured by **fulfilled obligations, verified outcomes, missed follow-ups, incorrect/duplicate side effects, unnecessary notifications, and operator interventions**, not by the number of spawned agents.
-
-Recommended initial acceptance test: let a narrowly authorized inbox-monitoring project run unattended across simulated provider timeouts, duplicate events, restarts and approval expiration before granting broader autonomy.
+Baseet should be measured by fulfilled obligations, verified outcomes, missed follow-ups, incorrect or duplicate side effects, unnecessary notifications, and operator interventions, not by how many agents it spawns.
