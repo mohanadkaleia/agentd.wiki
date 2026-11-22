@@ -1,7 +1,8 @@
 # Baseet (بسيط) — Developer Wiki
 
 > **Baseet** is the personal AI assistant; **`agentd`** is its Go-based runtime.
-> The core idea is simple: assign a **responsibility**, not a series of prompts.
+> The core idea is simple: assign a **responsibility**, not a series of prompts. You do that by
+> talking to it: say what you want, and approve the draft it shows you.
 
 Baseet is designed to stay available on a Mac mini, react to events, plan work with different language models, invoke tools through code-enforced permissions, and continue after restarts. The runtime is a modular Go process backed by SQLite, rather than a microservice cluster.
 
@@ -9,6 +10,7 @@ Baseet is designed to stay available on a Mac mini, react to events, plan work w
 
 ## How to read this wiki
 
+1. **[Talking to the Agent](Talking-to-the-Agent)** — the conversation: how messages are answered, cards, what the agent can and cannot do from chat.
 1. **[Architecture Overview](Architecture-Overview)** — the components and their relationships.
 2. **[Domain Model](Domain-Model)** — Project, Responsibility, Task, Run, Action and Skill.
 3. **[Event Pipeline](Event-Pipeline)** — why the assistant wakes up and what creates work.

@@ -1,6 +1,7 @@
 **Baseet Wiki**
 
 - [Home](Home)
+- [Talking to the Agent](Talking-to-the-Agent)
 - [Architecture Overview](Architecture-Overview)
 - [Domain Model](Domain-Model)
 - [Event Pipeline](Event-Pipeline)

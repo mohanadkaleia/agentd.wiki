@@ -6,21 +6,22 @@ From the repository root, with Ollama installed:
 
 ```bash
 go build -o bin/agentd ./cmd/agentd
-./bin/agentd create docs/examples/first-job.json
-ollama pull qwen2.5:7b
-./bin/agentd -model ollama/qwen2.5:7b serve -listen 127.0.0.1:7777
-./bin/agentd status
+ollama pull qwen3.5:27b
+./bin/agentd -model ollama/qwen3.5:27b serve -listen 127.0.0.1:7777
+./bin/agentd chat          # in a second terminal: say what you want, approve the proposal card
 ```
 
-`first-job.json` reads the Go blog once a day and summarizes the newest post. Crash recovery and
-reconciliation are exercised by the test suite (`internal/runtime`, `internal/e2e`), not by a
+Or write the job yourself: `./bin/agentd create docs/examples/first-job.md` (Markdown job files;
+JSON still works). Drafting from a sentence needs a capable model: `qwen3.5:27b` worked in testing,
+`qwen2.5:7b` usually did not. Crash recovery and reconciliation are exercised by the test suite
+(`internal/runtime`, `internal/e2e`, including a week of working together through chat), not by a
 manual demo.
 
 Portfolio responsibility configuration:
 
 ```bash
 ./bin/agentd -skills docs/examples/skills create \
-    docs/examples/portfolio-intelligence.json
+    docs/examples/portfolio-intelligence.md
 ./bin/agentd show <assignment-id>
 ```
 
